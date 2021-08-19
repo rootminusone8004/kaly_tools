@@ -2,6 +2,10 @@
 
 It is just an attempt to mimic another project named Katoolin. It just contains the basic Kali Linux tools to do some basic pentesting stuffs. The script goes over the installation of basic tools so that you can don't have to type command again and again.
 
+# important note
+
+This tool is for educational purpose only. Besides, it only works in <b>Debian and its derivatives.</b> But Kali linux is recommended.
+
 # execution
 
 In order to run this program, you need:
@@ -12,7 +16,8 @@ run command:
 
 open your terminal and execute this:
 
-    cd /(directory of your folder)
+    git clone "https://codeberg.org/rootminusone8004/kaly_tools"
+    cd kaly_tools
     python3 kaly_tools.py
 
 enjoy :)
