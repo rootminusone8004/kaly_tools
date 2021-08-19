@@ -1,6 +1,6 @@
 # kaly_tools
 
-It is just an attempt to mimic another project named Katoolin. It just contains the basic Kali Linux tools to do some basic pentesting stuffs. The script goes over the installation of basic tools so that you can don't have to type command again and again.
+It is just an attempt to mimic another project named <b>Katoolin</b>. It just contains the basic Kali Linux tools to do some basic pentesting stuffs. The script goes over the installation of basic tools so that you can don't have to type command again and again.
 
 # important note
 
@@ -12,8 +12,6 @@ In order to run this program, you need:
 
     python3 (sudo apt install python3)
 
-run command:
-
 open your terminal and execute this:
 
     git clone "https://codeberg.org/rootminusone8004/kaly_tools"
@@ -24,6 +22,7 @@ enjoy :)
 
 # license
 
+kaly_tools - kali basic tools downloader<br>
 Copyright (C) 2021 rootminusone8004
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
