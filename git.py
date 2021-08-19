@@ -2,7 +2,7 @@ import subprocess as s
 import os
 from banner import banner
 
-def git():
+def driver():
 	p = ['git', 'clone']
 	arr = 'https://github.com/'
 	os.system("clear")

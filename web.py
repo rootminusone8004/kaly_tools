@@ -2,24 +2,24 @@ import subprocess as s
 import os
 from banner import banner
 
-def web():
+def driver():
 	p = ['sudo', 'apt', 'install']
+	tool = ['return back',
+			'nikto',
+			'burpsuite',
+			'maltego-teeth',
+			'httrack',
+			'wpscan',
+			'all']
+	length = len(tool)
 	os.system("clear")
-	print("\033[95m")
+	print("\033[93m")
 	banner()
-	print("0. return back")
-	print("1. nikto")
-	print("2. burp suite")
-	print("3. maltego")
-	print("4. httrack")
-	print("5. wpscan")
+	for i in range(length): print("{}. {}" .format(i, tool[i]))
 	m = int(input("\033[96mbasic->"))
 	if(m == 0): return
-	elif(m == 1): p += ['nikto']
-	elif(m == 2): p += ['burpsuite']
-	elif(m == 3): p += ['maltego-teeth']
-	elif(m == 4): p += ['httrack']
-	elif(m == 5): p += ['wpscan']
+	elif(0 < m < length - 1): p += tool[m : m + 1]
+	elif(m == length - 1): p += tool
 	else: p += ['']
 	s.call(p)
 	return

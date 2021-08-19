@@ -2,22 +2,23 @@ import subprocess as s
 import os
 from banner import banner
 
-def info():
+def driver():
 	p = ['sudo', 'apt', 'install']
+	tool = ['return back',
+			'nmap',
+			'zenmap',
+			'wireshark',
+			'slsstrip',
+			'all']
+	length = len(tool)
 	os.system("clear")
-	print("\033[94m")
+	print("\033[93m")
 	banner()
-	print("0. return back")
-	print("1. nmap")
-	print("2. zenmap")
-	print("3. wireshark")
-	print("4. slsstrip")
+	for i in range(length): print("{}. {}" .format(i, tool[i]))
 	m = int(input("\033[96mbasic->"))
 	if(m == 0): return
-	elif(m == 1): p += ['nmap']
-	elif(m == 2): p += ['zenmap']
-	elif(m == 3): p += ['wireshark']
-	elif(m == 4): p += ['slsstrip']
+	elif(0 < m < length - 1): p += tool[m : m + 1]
+	elif(m == length - 1): p += tool
 	else: p += ['']
 	s.call(p)
 	return

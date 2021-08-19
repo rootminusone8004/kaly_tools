@@ -28,14 +28,14 @@ while(k != 0):
 	
 	k = int(input("\033[96mbasic->"))
 	
-	if(k == 1): wireless.wireless()
-	elif(k == 2): password.password()
-	elif(k == 3): exploit.exploit()
-	elif(k == 4): network.network()
-	elif(k == 5): info.info()
-	elif(k == 6): web.web()
-	elif(k == 7): extra.extra()
-	elif(k == 8): git.git()
+	if(k == 1): wireless.driver()
+	elif(k == 2): password.driver()
+	elif(k == 3): exploit.driver()
+	elif(k == 4): network.driver()
+	elif(k == 5): info.driver()
+	elif(k == 6): web.driver()
+	elif(k == 7): extra.driver()
+	elif(k == 8): git.driver()
 	else: break
 
 print("\n\nThanks for using me :)")

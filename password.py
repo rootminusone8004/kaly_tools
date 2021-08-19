@@ -2,32 +2,28 @@ import subprocess as s
 import os
 from banner import banner
 
-def password():
+def driver():
 	p = ['sudo', 'apt', 'install']
+	tool = ['return back',
+			'hydra',
+			'john',
+			'hashcat',
+			'pyrit',
+			'hcxtools',
+			'hcxdumptool',
+			'openssl',
+			'crunch',
+			'findmyhash',
+			'all']
+	length = len(tool)
 	os.system("clear")
-	print("\033[94m")
+	print("\033[93m")
 	banner()
-	print("0. return back")
-	print("1. thc hydra")
-	print("2. john the ripper")
-	print("3. hashcat")
-	print("4. pyrit")
-	print("5. hcxcaptool")
-	print("6. hcxdumptool")
-	print("7. openssl")
-	print("8. crunch")
-	print("9. findmyhash")
+	for i in range(length): print("{}. {}" .format(i, tool[i]))
 	m = int(input("\033[96mbasic->"))
 	if(m == 0): return
-	elif(m == 1): p += ['hydra']
-	elif(m == 2): p += ['john']
-	elif(m == 3): p += ['hashcat']
-	elif(m == 4): p += ['pyrit']
-	elif(m == 5): p += ['hcxtools']
-	elif(m == 6): p += ['hcxdumptool']
-	elif(m == 7): p += ['openssl']
-	elif(m == 8): p += ['crunch']
-	elif(m == 9): p += ['findmyhash']
-	else:p += ['']
+	elif(0 < m < length - 1): p += tool[m : m + 1]
+	elif(m == length - 1): p += tool
+	else: p += ['']
 	s.call(p)
 	return

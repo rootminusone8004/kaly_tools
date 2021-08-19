@@ -2,22 +2,23 @@ import subprocess as s
 import os
 from banner import banner
 
-def network():
+def driver():
 	p = ['sudo', 'apt', 'install']
+	tool = ['return back',
+			'netcat',
+			'snort',
+			'macchanger',
+			'proxychains',
+			'all']
+	length = len(tool)
 	os.system("clear")
 	print("\033[93m")
 	banner()
-	print("0. return back")
-	print("1. netcat")
-	print("2. snort")
-	print("3. gnu macchanger")
-	print("4. proxychains")
+	for i in range(length): print("{}. {}" .format(i, tool[i]))
 	m = int(input("\033[96mbasic->"))
 	if(m == 0): return
-	elif(m == 1): p += ['netcat']
-	elif(m == 2): p += ['snort']
-	elif(m == 3): p += ['macchanger']
-	elif(m == 4): p += ['proxychains']
-	else:p += ['']
+	elif(0 < m < length - 1): p += tool[m : m + 1]
+	elif(m == length - 1): p += tool
+	else: p += ['']
 	s.call(p)
 	return
