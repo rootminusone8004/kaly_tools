@@ -18,7 +18,7 @@ def driver():
 	m = int(input("\033[96mbasic->"))
 	if(m == 0): return
 	elif(0 < m < length - 1): p += tool[m : m + 1]
-	elif(m == length - 1): p += tool
+	elif(m == length - 1): p += tool[1 : -1]
 	else: p += ['']
 	s.call(p)
 	return
