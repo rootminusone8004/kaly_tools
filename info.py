@@ -1,24 +1,25 @@
 import subprocess as s
 import os
-from banner import banner
+import banner
 
 def driver():
-	p = ['sudo', 'apt', 'install']
-	tool = ['return back',
-			'nmap',
-			'zenmap',
-			'wireshark',
-			'slsstrip',
-			'all']
-	length = len(tool)
-	os.system("clear")
-	print("\033[93m")
-	banner()
-	for i in range(length): print("{}. {}" .format(i, tool[i]))
-	m = int(input("\033[96mbasic->"))
-	if(m == 0): return
-	elif(0 < m < length - 1): p += tool[m : m + 1]
-	elif(m == length - 1): p += tool[1 : -1]
-	else: p += ['']
-	s.call(p)
+	while True:
+		p = ['sudo', 'apt', 'install']
+		tool = ['return back',
+				'nmap',
+				'zenmap',
+				'wireshark',
+				'slsstrip',
+				'all']
+		length = len(tool)
+		os.system("clear")
+		print("\033[93m")
+		banner.info()
+		for i in range(length): print("{}. {}" .format(i, tool[i]))
+		m = int(input("\033[96mbasic->"))
+		if(m == 0): return
+		elif(0 < m < length - 1): p += tool[m : m + 1]
+		elif(m == length - 1): p += tool[1 : -1]
+		else: p += ['']
+		s.call(p)
 	return

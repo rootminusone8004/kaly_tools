@@ -1,13 +1,13 @@
 import subprocess as s
 import os
-from banner import banner
+import banner
 
 def driver():
 	p = ['git', 'clone']
 	arr = 'https://github.com/'
 	os.system("clear")
 	print("\033[94m")
-	banner()
+	banner.git()
 	print("0. return back")
 	print("1. airgeddon")
 	print("2. fluxion")
