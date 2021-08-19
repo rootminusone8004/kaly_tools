@@ -1,7 +1,7 @@
 import subprocess as s
 import os
 
-def banner():
+def prin():
 	print("\t\t ____    _    ____ ___ ____   _              _     ")
 	print("\t\t| __ )  / \  / ___|_ _/ ___| | |_ ___   ___ | |___ ")
 	print("\t\t|  _ \ / _ \ \___ \| | |     | __/ _ \ / _ \| / __|")
