@@ -4,7 +4,8 @@ It is just an attempt to mimic another project named <b>Katoolin</b>. It just co
 
 # important note
 
-This tool is for educational purpose only. Besides, it only works in <b>Debian and its derivatives.</b> But Kali linux is recommended.
+This tool is for educational purpose only. Besides, it only works in <b>Debian and its derivatives.</b> But Kali linux is recommended.<br>
+The git packages have been taken from <b>github</b> only.
 
 # execution
 
