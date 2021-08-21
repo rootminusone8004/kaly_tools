@@ -1,3 +1,5 @@
+#!/usr/bin/python
+
 import subprocess as s
 import os
 from banner import banner
@@ -14,6 +16,8 @@ while(k != 0):
 	print("\033[91m")
 	
 	banner()
+	
+	print("\033[91mPlease become root if you choose option 1")
 	
 	print("What kind of tools you want to install")
 	print("\033[92m0. end of program")
