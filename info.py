@@ -13,7 +13,7 @@ def driver():
 				'all']
 		length = len(tool)
 		os.system("clear")
-		print("\033[93m")
+		print("\033[94m")
 		banner.info()
 		for i in range(length): print("{}. {}" .format(i, tool[i]))
 		m = int(input("\033[96mbasic->"))

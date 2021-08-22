@@ -1,8 +1,10 @@
+#!/usr/bin/python
+
 import subprocess as s
 import os
 from banner import banner
 
-import wireless, password, exploit, network, info, web, extra, git
+import wireless, password, exploit, network, info, web, extra, git, repo
 		
 k = 99
 print("\033[91m")
@@ -15,27 +17,31 @@ while(k != 0):
 	
 	banner()
 	
+	print("\033[91mPlease become root if you choose option 1")
+	
 	print("What kind of tools you want to install")
 	print("\033[92m0. end of program")
-	print("\033[93m1. wireless attack")
-	print("\033[94m2. password crack")
-	print("\033[95m3. exploitation")
-	print("\033[93m4. network analysis")
-	print("\033[94m5. information gathering")
-	print("\033[95m6. web applications")
-	print("\033[93m7. extra packages")
-	print("\033[94m8. git packages")
+	print("\033[92m1. add repositories")
+	print("\033[93m2. wireless attack")
+	print("\033[94m3. password crack")
+	print("\033[95m4. exploitation")
+	print("\033[93m5. network analysis")
+	print("\033[94m6. information gathering")
+	print("\033[95m7. web applications")
+	print("\033[93m8. extra packages")
+	print("\033[94m9. git packages")
 	
 	k = int(input("\033[96mbasic->"))
 	
-	if(k == 1): wireless.driver()
-	elif(k == 2): password.driver()
-	elif(k == 3): exploit.driver()
-	elif(k == 4): network.driver()
-	elif(k == 5): info.driver()
-	elif(k == 6): web.driver()
-	elif(k == 7): extra.driver()
-	elif(k == 8): git.driver()
+	if(k == 1): repo.driver()
+	elif(k == 2): wireless.driver()
+	elif(k == 3): password.driver()
+	elif(k == 4): exploit.driver()
+	elif(k == 5): network.driver()
+	elif(k == 6): info.driver()
+	elif(k == 7): web.driver()
+	elif(k == 8): extra.driver()
+	elif(k == 9): git.driver()
 	else: break
 
 print("\n\nThanks for using me :)")
