@@ -4,7 +4,7 @@ import banner
 
 def driver():
 	while True:
-		p = ['sudo', 'apt', 'install']
+		p = ['nala', 'install']
 		tool = ['return back',
 				'xterm',
 				'iw',
