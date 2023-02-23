@@ -1,0 +1,5 @@
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/kali.gpg arch=amd64] http://http.kali.org/kali kali-rolling main contrib non-free" | sudo tee /etc/apt/sources.list.d/kali.list
+echo "deb-src [signed-by=/etc/apt/trusted.gpg.d/kali.gpg arch=amd64] http://http.kali.org/kali kali-rolling main contrib non-free" | sudo tee -a /etc/apt/sources.list.d/kali.list
+
+wget -qO- https://archive.kali.org/archive-key.asc | gpg --dearmor | tee /etc/apt/trusted.gpg.d/kali.gpg > /dev/null
+
