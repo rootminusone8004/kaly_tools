@@ -1,0 +1,4 @@
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/parrot.gpg arch=amd64] https://deb.parrot.sh/parrot/ parrot main contrib non-free" | tee /etc/apt/sources.list.d/parrot.list
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/parrot.gpg arch=amd64] https://deb.parrot.sh/parrot/ rolling-security main contrib non-free" | tee -a /etc/apt/sources.list.d/parrot.list
+
+wget -qO- https://deb.parrot.sh/parrot/keyring.gpg | gpg --dearmor | tee /etc/apt/trusted.gpg.d/parrot.gpg > /dev/null

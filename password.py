@@ -4,7 +4,7 @@ import banner
 
 def driver():
 	while True:
-		p = ['nala', 'install']
+		p = ['sudo', 'apt', 'install']
 		tool = ['return back',
 				'hydra',
 				'john',
