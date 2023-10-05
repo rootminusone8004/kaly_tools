@@ -1,5 +1,4 @@
 #!/usr/bin/python
-#! just testing
 
 import subprocess as s
 import os
