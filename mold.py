@@ -4,16 +4,35 @@ import apt
 import time
 import banner
 
-def driver(bannr, tools):
+def show(length, tool):
+  columns = length // 10
+  remain = length % 10
+  if(columns == 0):
+    for i in range(length): print("{}. {}" .format(i, tool[i]))
+  elif(columns == 1):
+    for i in range(10):
+      if(i < remain):
+
+        print("{}. {}\t\t{}. {}" .format(i, tool[i], i + 10, tool[i + 10]))
+      else:
+        print("{}. {}" .format(i, tool[i]))
+  elif(columns == 2):
+    for i in range(10):
+      if(i < remain):
+        print("{}. {}\t\t{}. {}\t\t{}. {}" .format(i, tool[i], i + 10, tool[i + 10], i + 20, tool[i + 20]))
+      else:
+        print("{}. {}\t\t{}. {}" .format(i, tool[i], i + 10, tool[i + 10]))
+
+def driver(bannr, color, tools):
   cache = apt.Cache()
   while True:
     p = ['nala', 'install']
     tool = ['return back'] + tools + ['all']
     length = len(tool)
     os.system("clear")
-    print("\033[93m")
+    print(color)
     bannr()
-    for i in range(length): print("{}. {}" .format(i, tool[i]))
+    show(length, tool)
     m = int(input("\033[96mbasic->"))
     if(m == 0): return
     elif(0 < m < length - 1):

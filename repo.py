@@ -53,7 +53,7 @@ def remove(fileName):
 def driver():
 	banr = banner.Banner()
 	while True:
-		greeter(banr.banner)
+		greeter(banr.repository)
 		aptt.checkPackage('wget')
 		print('''
 0. return back
@@ -64,7 +64,7 @@ def driver():
 		m = int(input("\033[96mbasic->"))
 		if(m == 0): return
 		elif(m == 1):
-			greeter(banr.banner)
+			greeter(banr.repository)
 			print('''
 0. return back
 1. add kali repositories
@@ -85,7 +85,7 @@ def driver():
 			os.system("exit")
 		elif(m == 2): s.call(['nala', 'update'])
 		elif(m == 3):
-			greeter(banr.banner)
+			greeter(banr.repository)
 			print('''
 0. return back
 1. remove kali repositories

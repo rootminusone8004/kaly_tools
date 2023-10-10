@@ -21,78 +21,100 @@ def wrapper():
       print("\033[91m")
       banr.banner()
 
-      print("What kind of tools you want to install")
-      print("\033[92m0. end of program")
-      print("\033[92m1. additional repositories")
-      print("\033[93m2. wireless attack")
-      print("\033[94m3. password crack")
-      print("\033[95m4. exploitation")
-      print("\033[93m5. network analysis")
-      print("\033[94m6. information gathering")
-      print("\033[95m7. web applications")
-      print("\033[93m8. extra packages")
-
+      print('''
+What kind of tools you want to install
+\033[92m0. end of program
+\033[92m1. additional repositories
+\033[93m2. exploitation
+\033[94m3. information gathering
+\033[95m4. network analysis
+\033[93m5. password crack
+\033[94m6. reverse engineering
+\033[95m7. web applications
+\033[93m8. wireless attack
+\033[94m9. extra packages
+      ''')
+      
       k = int(input("\033[96mbasic->"))
 
       if(k == 1): repo.driver()
-      elif(k == 2): mold.driver(banr.wireless, [
-          'airgeddon',
-          'aircrack-ng',
-          'kismet',
-          'reaver',
-          'cowpatty',
-          'fern-wifi-cracker',
-          'wifite',
-          'pixiewps',
-          'asleap',
-          'bully',
-          'hostapd'
+      elif(k == 2): mold.driver(banr.exploit, '\033[93m', [
+          'armitage',
+          'beef-xss',
+          'metasploit-framework',
+          'set',
+          'yersinia'
         ])
-      elif(k == 3): mold.driver(banr.password, [
+      elif(k == 3): mold.driver(banr.info, '\033[94m', [
+          'nmap',
+          'slsstrip',
+          'wireshark'
+        ])
+      elif(k == 4): mold.driver(banr.network, '\033[95m', [
+          'anonsurf',
+          'arp-scan',
+          'bettercap',
+          'ettercap-text-only',
+          'macchanger',
+          'netcat-openbsd',
+          'openvpn',
+          'proxychains',
+          'snort',
+          'sqlmap',
+          'tcpdump',
+          'theharvester',
+          'traceroute'
+        ])
+      elif(k == 5): mold.driver(banr.password, '\033[93m',  [
+          'crunch',
+          'findmyhash',
+          'hashcat',
+          'hcxdumptool',
+          'hcxtools',
           'hydra',
           'john',
-          'hashcat',
-          'pyrit',
-          'hcxtools',
-          'hcxdumptool',
           'openssl',
-          'crunch',
-          'findmyhash'
+          'wordlists'
         ])
-      elif(k == 4): mold.driver(banr.exploit, [
-          'metasploit-framework',
-          'yersinia',
-          'beef-xss',
-          'set'
+      elif(k == 6): mold.driver(banr.reverse, '\033[94m', [
+          'apktool',
+          'dex2jar',
+          'jd-gui'
         ])
-      elif(k == 5): mold.driver(banr.network, [
-          'netcat',
-          'snort',
-          'macchanger',
-          'proxychains'
-        ])
-      elif(k == 6): mold.driver(banr.info, [
-          'nmap',
-          'zenmap',
-          'wireshark',
-          'slsstrip'
-        ])
-      elif(k == 7): mold.driver(banr.info, [
-          'anonsurf',
-          'nikto',
+      elif(k == 7): mold.driver(banr.web, '\033[95m', [
           'burpsuite',
-          'maltego-teeth',
+          'gobuster',
           'httrack',
+          'lighttpd',
+          'maltego-teeth',
+          'nikto',
+          'tor',
+          'torbrowser-launcher',
           'wpscan'
         ])
-      elif(k == 8): mold.driver(banr.extra, [
-          'xterm',
+      elif(k == 8): mold.driver(banr.wireless, '\033[93m', [
+          'aircrack-ng',
+          'airgeddon',
+          'asleap',
+          'bully',
+          'cowpatty',
+          'fern-wifi-cracker',
+          'hostapd',
           'iw',
-          'bettercap',
-          'ettercap',
+          'kismet',
           'mdk4',
-          'lighttpd',
-          'dhcpd'
+          'pixiewps',
+          'reaver',
+          'wifite'
+        ])
+      elif(k == 9): mold.driver(banr.extra, '\033[94m', [
+          'codium',
+          'gcc',
+          'kali-menu',
+          'neovim',
+          'openjdk-11-jdk',
+          'virtualbox',
+          'xterm'
         ])
       else: break
   else:
