@@ -4,6 +4,9 @@ import banner
 import aptt
 
 def driver():
+	gitFolder = 'git files'
+	if(not os.path.isdir(gitFolder)): os.makedirs(gitFolder)
+	os.chdir(gitFolder)
 	p = ['git', 'clone']
 	arr = 'https://github.com/'
 	os.system("clear")
@@ -23,4 +26,5 @@ def driver():
 	else: return
 	p += [arr]
 	s.call(p)
+	os.chdir("..")
 	return
