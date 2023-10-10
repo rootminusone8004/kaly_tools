@@ -2,46 +2,136 @@
 
 import subprocess as s
 import os
-from banner import banner
+import banner
 
-import wireless, password, exploit, network, info, web, extra, git, repo
-		
-k = 99
-print("\033[91m")
-banner()
-s.call(['sudo', 'apt', 'update'])
-l = ['apt', 'install']
-while(k != 0):
-	os.system("clear")
-	print("\033[91m")
-	
-	banner()
-	
-	print("\033[91mPlease become root if you choose option 1")
-	
-	print("What kind of tools you want to install")
-	print("\033[92m0. end of program")
-	print("\033[92m1. add repositories")
-	print("\033[93m2. wireless attack")
-	print("\033[94m3. password crack")
-	print("\033[95m4. exploitation")
-	print("\033[93m5. network analysis")
-	print("\033[94m6. information gathering")
-	print("\033[95m7. web applications")
-	print("\033[93m8. extra packages")
-	print("\033[94m9. git packages")
-	
-	k = int(input("\033[96mbasic->"))
-	
-	if(k == 1): repo.driver()
-	elif(k == 2): wireless.driver()
-	elif(k == 3): password.driver()
-	elif(k == 4): exploit.driver()
-	elif(k == 5): network.driver()
-	elif(k == 6): info.driver()
-	elif(k == 7): web.driver()
-	elif(k == 8): extra.driver()
-	elif(k == 9): git.driver()
-	else: break
+import git, repo, aptt, mold
 
-print("\n\nThanks for using me :)")
+aptt.checkPackage('nala')
+
+def wrapper():
+  banr = banner.Banner()
+  k = 99
+  print("\033[91m")
+  banr.banner()
+  if os.geteuid() == 0:
+    s.call(['nala', 'update'])
+    l = ['nala', 'install']
+    while(k != 0):
+      os.system("clear")
+      print("\033[91m")
+      banr.banner()
+
+      print('''
+What kind of tools you want to install
+\033[92m0. end of program
+\033[92m1. additional repositories
+\033[93m2. exploitation
+\033[94m3. information gathering
+\033[95m4. network analysis
+\033[93m5. password crack
+\033[94m6. reverse engineering
+\033[95m7. web applications
+\033[93m8. wireless attack
+\033[94m9. extra packages
+      ''')
+      
+      k = int(input("\033[96mbasic->"))
+
+      if(k == 1): repo.driver()
+      elif(k == 2): mold.driver(banr.exploit, '\033[93m', [
+          'armitage',
+          'beef-xss',
+          'metasploit-framework',
+          'set',
+          'yersinia'
+        ])
+      elif(k == 3): mold.driver(banr.info, '\033[94m', [
+          'nmap',
+          'slsstrip',
+          'wireshark'
+        ])
+      elif(k == 4): mold.driver(banr.network, '\033[95m', [
+          'anonsurf',
+          'arp-scan',
+          'bettercap',
+          'ettercap-text-only',
+          'macchanger',
+          'netcat-openbsd',
+          'openvpn',
+          'proxychains',
+          'snort',
+          'sqlmap',
+          'tcpdump',
+          'theharvester',
+          'traceroute'
+        ])
+      elif(k == 5): mold.driver(banr.password, '\033[93m',  [
+          'crunch',
+          'findmyhash',
+          'hashcat',
+          'hcxdumptool',
+          'hcxtools',
+          'hydra',
+          'john',
+          'openssl',
+          'wordlists'
+        ])
+      elif(k == 6): mold.driver(banr.reverse, '\033[94m', [
+          'apktool',
+          'dex2jar',
+          'jd-gui'
+        ])
+      elif(k == 7): mold.driver(banr.web, '\033[95m', [
+          'burpsuite',
+          'gobuster',
+          'httrack',
+          'lighttpd',
+          'maltego-teeth',
+          'nikto',
+          'tor',
+          'torbrowser-launcher',
+          'wpscan'
+        ])
+      elif(k == 8): mold.driver(banr.wireless, '\033[93m', [
+          'aircrack-ng',
+          'airgeddon',
+          'asleap',
+          'bully',
+          'cowpatty',
+          'fern-wifi-cracker',
+          'hostapd',
+          'iw',
+          'kismet',
+          'mdk4',
+          'pixiewps',
+          'reaver',
+          'wifite'
+        ])
+      elif(k == 9): mold.driver(banr.extra, '\033[94m', [
+          'codium',
+          'gcc',
+          'kali-menu',
+          'neovim',
+          'openjdk-11-jdk',
+          'virtualbox',
+          'xterm'
+        ])
+      else: break
+  else:
+    while(k != 0):
+      os.system("clear")
+      print("\033[91m")
+      banr.banner()
+
+      print("What kind of tools you want to install")
+      print("\033[92m0. end of program")
+      print("\033[92m1. git packages")
+
+      k = int(input("\033[96mbasic->"))
+
+      if(k == 1): git.driver()
+
+  print("\n\nThanks for using me :)")
+
+try: wrapper()
+except: exit()
