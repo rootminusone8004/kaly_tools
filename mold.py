@@ -23,7 +23,7 @@ def show(length, tool):
       else:
         print("{}. {}\t\t{}. {}" .format(i, tool[i], i + 10, tool[i + 10]))
 
-def driver(bannr, color, tools):
+def driver(bannr, color, tools, repo = [[], []]):
   cache = apt.Cache()
   while True:
     p = ['nala', 'install']
@@ -37,8 +37,11 @@ def driver(bannr, color, tools):
     if(m == 0): return
     elif(0 < m < length - 1):
       if not tool[m] in cache:
-        print("Add repository,update and then try again")
-        time.sleep(1)
+        repoName = 'Kali'
+        if(m in repo[0]): repoName = 'Parrot'
+        elif(m in repo[1]): repoName = 'mint'
+        print("Add " + repoName + " repository, update and then try again")
+        time.sleep(3)
         return
       else:
         if(cache[tool[m]].is_installed):
