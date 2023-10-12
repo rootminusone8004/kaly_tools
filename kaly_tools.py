@@ -47,7 +47,7 @@ What kind of tools you want to install
         ])
       elif(k == 3): mold.driver(banr.info, '\033[94m', [
           'nmap',
-          'slsstrip',
+          'sslstrip',
           'wireshark'
         ])
       elif(k == 4): mold.driver(banr.network, '\033[95m', [
@@ -64,7 +64,7 @@ What kind of tools you want to install
           'tcpdump',
           'theharvester',
           'traceroute'
-        ])
+        ], [[0], []])
       elif(k == 5): mold.driver(banr.password, '\033[93m',  [
           'crunch',
           'findmyhash',
@@ -75,7 +75,7 @@ What kind of tools you want to install
           'john',
           'openssl',
           'wordlists'
-        ])
+        ], [[1], []])
       elif(k == 6): mold.driver(banr.reverse, '\033[94m', [
           'apktool',
           'dex2jar',
@@ -106,7 +106,7 @@ What kind of tools you want to install
           'pixiewps',
           'reaver',
           'wifite'
-        ])
+        ], [[9], []])
       elif(k == 9): mold.driver(banr.extra, '\033[94m', [
           'codium',
           'gcc',
@@ -115,7 +115,7 @@ What kind of tools you want to install
           'openjdk-11-jdk',
           'virtualbox',
           'xterm'
-        ])
+        ], [[0], []])
       else: break
   else:
     while(k != 0):
