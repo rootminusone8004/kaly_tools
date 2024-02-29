@@ -1,0 +1,17 @@
+additional repositories
+accessories,aptitude,dialog,file-roller,gnupg,nala,ncurses-bin,pass,pcmanfm,tar,unzip,xreader,zip,zsh
+browser,brave-browser,chromium,firefox-esr,webapp-manager
+decoration,blackbird-gtk-theme,lxappearance,papirus-icon-theme,yaru-theme-gtk
+desktop environment,gparted,lightdm-gtk-greeter,lightdm-settings,lightdm,lxpolkit,neofetch,network-manager,network-manager-gnome,obconf,openbox,picom,rofi,suckless-tools,sudo,tint2,wireless-tools,x11-utils,xdotool,xorg
+firmware,firmware-linux,firmware-misc-nonfree,firmware-realtek,intel-microcode
+fonts,fonts-beng-extra,fonts-lato,fonts-liberation
+games,fruit,pychess
+grub,grub-efi-amd64,grub2-common,grub2-theme-mint
+keyring,debian-archive-keyring,gnome-keyring,linuxmint-keyring
+multimedia,ffmpeg,ffmpegthumbnailer,gnome-screenshot,mpv,pavucontrol,pulseaudio-utils,pulseaudio
+office suite,libreoffice-calc,libreoffice-draw,libreoffice-gtk3,libreoffice-math,libreoffice-writer
+programming,build-essential,default-jre-headless,default-jre,g++,gcc,make,openjdk-11-jre-headless,openjdk-11-jre,openjdk-17-jre-headless,openjdk-17-jre,php,php-cgi,postgresql,python3-numpy,python3-qrcode,python3-setuptools,python3
+terminal emulator,terminator,xterm
+text editor,codium,mousepad,nano,neovim
+wallpapers,mate-backgrounds,mint-backgrounds-sarah,mint-backgrounds-tara
+web applications,ani-cli,apache2,curl,git,mariadb-server,net-tools,openvpn,wget,yt-dlp

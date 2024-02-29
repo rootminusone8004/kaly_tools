@@ -2,136 +2,86 @@
 
 import subprocess as s
 import os
-import banner
+import csv
+try:
+  from dialog import Dialog
+except:
+  print("Please install the package called python3-dialog. Quitting...")
+  exit()
 
-import git, repo, aptt, mold
+import python_files.gitt as gitt
+import python_files.repo as repo
+import python_files.aptt as aptt
+import python_files.mold as mold
 
 aptt.checkPackage('nala')
 
-def wrapper():
-  banr = banner.Banner()
-  k = 99
-  print("\033[91m")
-  banr.banner()
-  if os.geteuid() == 0:
-    s.call(['nala', 'update'])
-    l = ['nala', 'install']
-    while(k != 0):
-      os.system("clear")
-      print("\033[91m")
-      banr.banner()
+d = Dialog(dialog = "dialog")
 
-      print('''
-What kind of tools you want to install
-\033[92m0. end of program
-\033[92m1. additional repositories
-\033[93m2. exploitation
-\033[94m3. information gathering
-\033[95m4. network analysis
-\033[93m5. password crack
-\033[94m6. reverse engineering
-\033[95m7. web applications
-\033[93m8. wireless attack
-\033[94m9. extra packages
-      ''')
+button_names = {d.OK:     "OK",
+                d.CANCEL: "Cancel",
+                d.HELP:   "Help",
+                d.EXTRA:  "Extra"}
+
+label_csv_of_choice = os.listdir('csv_files/software_list/')
+csv_of_choice = []
+for k in range(len(label_csv_of_choice)): csv_of_choice.append((str(k + 1), label_csv_of_choice[k]))
+
+
+def wrapper():
+  k = 99
+  if os.geteuid() == 0:
+    d.msgbox("welcome to KalyTools. This script will help you install your desired packages.")
+    
+    code1, tag1 = d.menu("Select appropriate csv file", choices = csv_of_choice)
+    if code1 == d.CANCEL:
+      d.msgbox("Thanks for using me.")
+      quit()
+    
+    k = int(tag1)
+    csvFile2 = label_csv_of_choice[k - 1]
+
+    database = []
+    path_csv = 'csv_files/software_list/' + csvFile2
+    with open(path_csv, 'r') as file:
+      csvFile = csv.reader(file)
+      for row in csvFile: database.append(row)
+    file.close()
+
+    label = []
+    for k in database: label.append(k[0])
+    choice = []
+    for k in range(len(label)): choice.append((str(k + 1), label[k]))
+
+    while(k != 0):
+
+      code, tag = d.menu("Select the tool(s) you want to install", choices = choice)
+
+      if code == d.CANCEL:
+        d.msgbox("Thanks for using me.")
+        break
       
-      k = int(input("\033[96mbasic->"))
+      k = int(tag)
 
       if(k == 1): repo.driver()
-      elif(k == 2): mold.driver(banr.exploit, '\033[93m', [
-          'armitage',
-          'beef-xss',
-          'metasploit-framework',
-          'set',
-          'yersinia'
-        ])
-      elif(k == 3): mold.driver(banr.info, '\033[94m', [
-          'nmap',
-          'sslstrip',
-          'wireshark'
-        ])
-      elif(k == 4): mold.driver(banr.network, '\033[95m', [
-          'anonsurf',
-          'arp-scan',
-          'bettercap',
-          'ettercap-text-only',
-          'macchanger',
-          'netcat-openbsd',
-          'openvpn',
-          'proxychains',
-          'snort',
-          'sqlmap',
-          'tcpdump',
-          'theharvester',
-          'traceroute'
-        ], [[0], []])
-      elif(k == 5): mold.driver(banr.password, '\033[93m',  [
-          'crunch',
-          'findmyhash',
-          'hashcat',
-          'hcxdumptool',
-          'hcxtools',
-          'hydra',
-          'john',
-          'openssl',
-          'wordlists'
-        ], [[1], []])
-      elif(k == 6): mold.driver(banr.reverse, '\033[94m', [
-          'apktool',
-          'dex2jar',
-          'jd-gui'
-        ])
-      elif(k == 7): mold.driver(banr.web, '\033[95m', [
-          'burpsuite',
-          'gobuster',
-          'httrack',
-          'lighttpd',
-          'maltego-teeth',
-          'nikto',
-          'tor',
-          'torbrowser-launcher',
-          'wpscan'
-        ])
-      elif(k == 8): mold.driver(banr.wireless, '\033[93m', [
-          'aircrack-ng',
-          'airgeddon',
-          'asleap',
-          'bully',
-          'cowpatty',
-          'fern-wifi-cracker',
-          'hostapd',
-          'iw',
-          'kismet',
-          'mdk4',
-          'pixiewps',
-          'reaver',
-          'wifite'
-        ], [[9], []])
-      elif(k == 9): mold.driver(banr.extra, '\033[94m', [
-          'codium',
-          'gcc',
-          'kali-menu',
-          'neovim',
-          'openjdk-11-jdk',
-          'virtualbox',
-          'xterm'
-        ], [[0], []])
+      elif(k > 1 and k <= len(database)): mold.driver(label[k - 1], database[k - 1])
       else: break
   else:
+    d.msgbox("welcome to KalyTools. Since you ran it without sudo, packages from repositories can't be installed.")
     while(k != 0):
-      os.system("clear")
-      print("\033[91m")
-      banr.banner()
+      code, tag = d.menu("What kind of tool(s) you want to install",
+                         choices = [("1", "git packages")])
 
-      print("What kind of tools you want to install")
-      print("\033[92m0. end of program")
-      print("\033[92m1. git packages")
+      if code == d.CANCEL:
+        d.msgbox("Thanks for using me.")
+        break
+      
+      k = int(tag)       
+      if(k == 1): gitt.driver()
+  
+  os.system("clear")
 
-      k = int(input("\033[96mbasic->"))
+# try: wrapper()
+# except: exit()
 
-      if(k == 1): git.driver()
-
-  print("\n\nThanks for using me :)")
-
-try: wrapper()
-except: exit()
+wrapper()
