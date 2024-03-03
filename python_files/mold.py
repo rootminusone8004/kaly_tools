@@ -32,8 +32,10 @@ def driver(bannr, tools):
           d.msgbox("The selected package is already installed")
           return
       p += tool[m : m + 1]
-    elif(m == length - 1): p += tool[: -1]
-    else: p += ['']
-    os.system('clear')
-    s.call(p)
+      os.system('clear')
+      s.call(p)
+    elif(m == length - 1):
+      os.system('clear')
+      for j in range(1, length): s.call(p + [tool[j]])
+    else: pass
   return
