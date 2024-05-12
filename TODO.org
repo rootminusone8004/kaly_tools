@@ -1,0 +1,6 @@
+* todo list
+
+** features
+- [X] documentation creation
+- [X] modular coding
+- [ ] gui implementation
