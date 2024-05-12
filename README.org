@@ -10,6 +10,18 @@ This tool is for educational purpose only. Besides, it only works in *Debian and
 
 See [[file:INSTALL.org][INSTALL.org]] for details.
 
+** execution
+
+Navigate to the repository and execute:
+#+begin_src bash
+  python3 kaly_tools.py
+#+end_src
+Or if you want to manage repositories and install programs, then execute:
+#+begin_src bash
+  sudo python3 kaly_tools.py
+#+end_src
+Enjoy :)
+
 ** License
 
-This branch of project is licensed under GPL v3 or later. See [[file:LICENSE.txt][LICENSE.txt]] for details.
+This project is licensed under GPL v3 or later. See [[file:LICENSE.txt][LICENSE.txt]] for details.
