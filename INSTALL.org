@@ -1,0 +1,25 @@
+* Installation
+
+** download packages
+
+In order to run this program, you need *python3*
+#+begin_src bash
+  sudo apt install python3
+#+end_src
+Also, you need to be an user (not root) with sudo privileges.
+Open your terminal and execute this:
+#+begin_src bash
+  git clone "https://codeberg.org/rootminusone8004/kaly_tools"
+  cd kaly_tools
+#+end_src
+** execution
+
+If you want to just clone git repositories, then execute:
+#+begin_src bash
+  python3 kaly_tools.py
+#+end_src
+Or if you want to manage repositories and install programs, then execute:
+#+begin_src bash
+  sudo python3 kaly_tools.py
+#+end_src
+Enjoy :)

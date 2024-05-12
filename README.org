@@ -4,29 +4,11 @@ It is just an attempt to mimic another project named [[https://github.com/LionSe
 
 ** important note
 
-This tool is for educational purpose only. Besides, it only works in *Debian and its derivatives*. Therefore, Unstable Debian or Kali linux is recommended.
+This tool is for educational purpose only. Besides, it only works in *Debian and its derivatives*. Therefore, Unstable Debian or Kali Linux is recommended.
 
-** execution
+** installation
 
-In order to run this program, you need *python3*
-#+begin_src bash
-  sudo apt install python3
-#+end_src
-Also, you need to be an user (not root) with sudo privileges.
-Open your terminal and execute this:
-#+begin_src bash
-  git clone "https://codeberg.org/rootminusone8004/kaly_tools"
-  cd kaly_tools
-#+end_src
-If you want to just clone git repositories, then execute:
-#+begin_src bash
-  python3 kaly_tools.py
-#+end_src
-Or if you want to manage repositories and install programs, then execute:
-#+begin_src bash
-  sudo python3 kaly_tools.py
-#+end_src
-Enjoy :)
+See [[file+sys:h][INSTALL.org]] for details.
 
 ** License
 
