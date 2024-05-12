@@ -8,7 +8,7 @@ This tool is for educational purpose only. Besides, it only works in *Debian and
 
 ** installation
 
-See [[file+sys:h][INSTALL.org]] for details.
+See [[file:INSTALL.org][INSTALL.org]] for details.
 
 ** License
 
