@@ -1,0 +1,9 @@
+additional repositories
+exploitation,armitage,beef-xss,metasploit-framework,peass,set,yersinia
+information gathering,nmap,sslstrip,squashfs-tools,wireshark,zenmap
+network analysis,anonsurf,arp-scan,bettercap,ettercap-text-only,macchanger,netcat-openbsd,openvpn,proxychains,snort,sqlmap,tcpdump,theharvester,traceroute
+password crack,crunch,findmyhash,hashcat,hcxdumptool,hcxtools,hydra,john,openssl,wordlists,seclists
+reverse engineering,apktool,dex2jar,jd-gui
+web applications,burpsuite,gobuster,httrack,lighttpd,maltego-teeth,nikto,tor,torbrowser-launcher,wpscan
+wireless attack,aircrack-ng,airgeddon,asleap,bully,cowpatty,fern-wifi-cracker,hostapd,iw,kismet,mdk4,pixiewps,reaver,wifite
+extra packages,codium,gcc,kali-menu,neovim,openjdk-11-jdk,virtualbox,xterm

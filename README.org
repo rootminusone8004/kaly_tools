@@ -1,0 +1,19 @@
+* warning
+
+This is just the development branch. It is not guaranteed that the code of this branch will do the desired job. Therefore cloning or downloading this section is highly discouraged.
+
+** installation
+
+See [[file:INSTALL.org][INSTALL.org]] for details.
+
+** execution
+
+Navigate to the repository and execute:
+#+begin_src bash
+  python3 kaly_tools.py
+#+end_src
+Or if you want to manage repositories and install programs, then execute:
+#+begin_src bash
+  sudo python3 kaly_tools.py
+#+end_src
+Enjoy :)
