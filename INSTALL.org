@@ -1,5 +1,7 @@
 * Installation
 
+Installation is for *debian and its derivatives only*.
+
 ** download packages
 
 In order to run this program, you need the following packages to be installed.

@@ -3,7 +3,7 @@ import csv
 from dialog import Dialog
 import os
 import time
-import python_files.aptt as aptt
+import aptt
 
 repoDatabase = []
 with open("./csv_files/repo.csv", "r") as file:
@@ -128,7 +128,7 @@ def driver():
             os.system("exit")
         elif m == 2:
             os.system("clear")
-            s.call(["nala", "update"])
+            s.call(["apt", "update"])
         elif m == 3:
             choice3 = []
             for p in range(repoLength):
