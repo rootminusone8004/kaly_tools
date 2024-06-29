@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 import subprocess as s
 import os
@@ -10,10 +10,10 @@ except:
     print("Please install the package called python3-dialog. Quitting...")
     exit()
 
-import python_files.gitt as gitt
-import python_files.repo as repo
-import python_files.aptt as aptt
-import python_files.mold as mold
+import gitt
+import repo
+import aptt
+import mold
 
 aptt.checkPackage("nala")
 

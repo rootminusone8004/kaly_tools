@@ -20,5 +20,5 @@ Also, you need to be an user (not root) with sudo privileges.
 
 Open your terminal and execute this:
 #+begin_src bash
-  git clone -b alpha "https://codeberg.org/rootminusone8004/kaly_tools"
+  git clone -b alpha "git@codeberg:rootminusone8004/kaly_tools"
 #+end_src

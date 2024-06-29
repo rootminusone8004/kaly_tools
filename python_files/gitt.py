@@ -22,7 +22,7 @@ def driver():
 
     button_names = {d.OK: "OK", d.CANCEL: "Cancel", d.HELP: "Help", d.EXTRA: "Extra"}
 
-    gitFolder = "gitFiles"
+    gitFolder = "git_files"
     if not os.path.isdir(gitFolder):
         os.makedirs(gitFolder)
     os.chdir(gitFolder)

@@ -3,7 +3,7 @@ import csv
 from dialog import Dialog
 import os
 import time
-import python_files.aptt as aptt
+import aptt
 
 repoDatabase = []
 with open("./csv_files/repo.csv", "r") as file:
