@@ -10,10 +10,11 @@ def checkPackage(packageName):
     cache = apt.Cache()
     if packageName in cache:
         if cache[packageName].is_installed == False:
-            if packageName == "nala":
-                s.call(["apt", "install", packageName])
-            else:
-                s.call(["nala", "install", packageName])
+            s.call(["apt", "install", packageName])
+            # if packageName == "nala":
+            #     s.call(["apt", "install", packageName])
+            # else:
+            #     s.call(["nala", "install", packageName])
     else:
         d.msgbox(
             "Your distribution doesn't ship package called "

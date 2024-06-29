@@ -128,7 +128,7 @@ def driver():
             os.system("exit")
         elif m == 2:
             os.system("clear")
-            s.call(["nala", "update"])
+            s.call(["apt", "update"])
         elif m == 3:
             choice3 = []
             for p in range(repoLength):

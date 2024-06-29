@@ -16,4 +16,3 @@ Or if you want to manage repositories and install programs, then execute:
 #+begin_src bash
   sudo ./kaly_tools
 #+end_src
-Enjoy :)

@@ -12,7 +12,7 @@ def driver(bannr, tools):
 
     cache = apt.Cache()
     while True:
-        p = ["nala", "install"]
+        p = ["apt", "install"]
         tool = tools + ["all"]
         choice = []
         length = len(tool)

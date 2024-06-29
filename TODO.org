@@ -7,7 +7,7 @@
 - blank
 
 ** enhancements
-- [ ] remove nala, use apt
+- blank
 
 ** miscellaneous
 - blank

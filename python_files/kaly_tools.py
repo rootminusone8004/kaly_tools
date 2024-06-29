@@ -15,8 +15,6 @@ import repo
 import aptt
 import mold
 
-aptt.checkPackage("nala")
-
 d = Dialog(dialog="dialog")
 
 button_names = {d.OK: "OK", d.CANCEL: "Cancel", d.HELP: "Help", d.EXTRA: "Extra"}
