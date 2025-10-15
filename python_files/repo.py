@@ -1,9 +1,8 @@
-import subprocess as s
+from pyfzf.pyfzf import FzfPrompt
+import subprocess
 import csv
-from dialog import Dialog
 import os
 import time
-import aptt
 
 repoDatabase = []
 with open("./csv_files/repo.csv", "r") as file:
@@ -82,41 +81,38 @@ def remove(fileName):
 
 def driver():
     while True:
-        aptt.checkPackage("wget")
-        aptt.checkPackage("gnupg")
+        fzf4 = FzfPrompt()
 
-        d = Dialog(dialog="dialog")
-        button_names = {
-            d.OK: "OK",
-            d.CANCEL: "Cancel",
-            d.HELP: "Help",
-            d.EXTRA: "Extra",
-        }
+        repoOption = [
+            "add repositories and update",
+            "update the system",
+            "remove repositories",
+        ]
 
-        code, tag = d.menu(
-            "additional repositories",
-            choices=[
-                ("1", "add repositories and update"),
-                ("2", "update the system"),
-                ("3", "remove repositories"),
-            ],
+        repos = fzf4.prompt(
+            repoOption, "--layout=reverse --header='additional repositories'"
         )
 
-        if code == d.CANCEL:
+        if not repos:
             return
-        m = int(tag)
+
+        m = repoOption.index(repos[0]) + 1
 
         choice2 = []
         repoLength = len(repoDatabase)
         for p in range(repoLength):
-            choice2.append((str(p + 1), "add " + repoDatabase[p][0] + " repositories"))
-        choice2.append((str(repoLength + 1), "add all repositories"))
+            choice2.append(f"add {repoDatabase[p][0]} repositories")
+        choice2.append("add all repositories")
 
         if m == 1:
-            code1, tag1 = d.menu("additional repositories", choices=choice2)
-            if code1 == d.CANCEL:
+            repos1 = fzf4.prompt(
+                choice2, "--layout=reverse --header='additional repositories'"
+            )
+
+            if not repos1:
                 return
-            m1 = int(tag1)
+
+            m1 = choice2.index(repos1[0]) + 1
 
             if m1 <= repoLength:
                 addRepo(repoDatabase[m1 - 1])
@@ -128,19 +124,21 @@ def driver():
             os.system("exit")
         elif m == 2:
             os.system("clear")
-            s.call(["apt", "update"])
+            subprocess.call(["apt", "update"])
+            os.system("clear")
         elif m == 3:
             choice3 = []
             for p in range(repoLength):
-                choice3.append(
-                    (str(p + 1), "remove " + repoDatabase[p][0] + " repositories")
-                )
-            choice3.append((str(repoLength + 1), "remove all repositories"))
-            code2, tag2 = d.menu("additional repositories", choices=choice3)
+                choice3.append(f"remove {repoDatabase[p][0]} repositories")
+            choice3.append("remove all repositories")
+            repos2 = fzf4.prompt(
+                choice3, "--layout=reverse --header='additional repositories'"
+            )
 
-            if code2 == d.CANCEL:
+            if not repos2:
                 return
-            m2 = int(tag2)
+
+            m2 = choice3.index(repos2[0]) + 1
             if m2 <= repoLength:
                 remove(repoDatabase[m2 - 1][0])
             elif m2 == repoLength + 1:

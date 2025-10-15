@@ -1,20 +1,53 @@
-# kaly_tools
+# 🔧 kaly_tools — A Minimal Kali Tools Installer
+
+> <i>💡 A lightweight script that mimics [katoolin](https://github.com/LionSec/katoolin) — installs a curated set of basic Kali Linux tools for quick pentesting tasks so you don’t have to think of installing the important tools over and over.</i>
 
 ![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)
 
-It is just an attempt to mimic another project named [katoolin](https://github.com/LionSec/katoolin). It just contains the basic Kali Linux tools to do some basic pentesting stuffs. The script goes over the installation of basic tools so that you can don\'t have to type command again and again.
+<img src="./assets/img.png" alt="Image 1" width=700/><br>
+<img src="./assets/img2.png" alt="Image 2" width=700/>
 
-## important note
+## 🚀 Overview
+kaly_tools is a simple, opinionated installer that automates installation of essential Kali tools for basic penetration testing and security assessment. It’s designed for speed, clarity, and low noise — perfect for labs, live environments, or quick setups.
 
-This tool is for educational purpose only. Besides, it only works in **Debian and its derivatives**. Therefore, Unstable Debian or Kali Linux is recommended.
+Packages are written in the **CSV files** so if you want to add or remove some packages, just modify the CSV files.
 
-## installation
+## ⭐ Key Features
+- ✅ Installs only a curated minimal toolset (no full Kali meta-packages)
+- ⚡ Fast, non-intrusive, and easy to audit
+- 🔁 Repeatable — safe to run multiple times
+- 🧰 Grouped installations (networking, enumeration, exploitation, forensics)
+- 📝 Clear prompts and a dry-run option
 
-See [INSTALL.org](INSTALL.org) for details.
+## 📦 Included Tools
+> Tools can be customized. The script installs a compact set useful for basic pentesting. First three tools have been shown here.
 
-## execution
+| Tools type | Tools name |
+|--|--|
+| 🧪 Exploitation / Scanning | `metasploit-framework`, `peass`, `set` |
+| 🕵️‍♂️ Information Gathering | `nmap`, `wireshark`, `zenmap` |
+| 🌐 Network Analysis | `anonsurf`, `arp-scan`, `openvpn` |
+| 🔐 Password Crack | `crunch`, `hydra`, `john` |
+| 🛠️ Reverse Engineering | `apktool`, `dex2jar`, `jd-gui` |
+| 🌍 Web Applications | `burpsuite`, `gobuster`, `tor` |
+| 🛜 Wireless Attack | `aircrack-ng`, `airgeddon`, `wifite` |
+| 🧾 Extra Packages | `gcc`, `kali-menu`, `neovim` |
 
-Navigate to the repository and execute:
+> 🔧 <i>You can easily change the tool list in the script to match your needs.</i>
+
+## 🧭 Installation
+> Make sure you have **git** and **python3** installed.
+To run the program, follow the steps below:
+
+### 1. 📥 Clone the repository
+
+``` bash
+$ git clone 'https://github.com/rootminusone8004/kaly_tools.git'
+$ cd kaly_tools
+```
+
+### 2. 🚀 Execution
+Execute the following python script:
 
 ``` bash
 ./kaly_tools
@@ -27,7 +60,15 @@ execute:
 sudo ./kaly_tools
 ```
 
-## License
+## 🛡️ Recommended Usage & Safety
+- 🔒 Run in a controlled environment (VM or isolated network).
+- 📚 Know your local laws — only test systems you own or have explicit permission to test.
+
+## 🧩 Contribution
+- ✨ Contributions welcome: bug fixes, tool additions, docs improvements.
+- 🔁 Please open issues or PRs with clear descriptions and rationale.
+
+## ⚖️ License
 
 kaly_tools - kali linux pentesting tools installer<br>
 Copyright (C) 2021-present M.H. Rahman Kwoshik
