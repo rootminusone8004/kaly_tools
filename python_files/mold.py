@@ -1,43 +1,31 @@
-import subprocess as s
-from dialog import Dialog
-import os
+from pyfzf.pyfzf import FzfPrompt
 import apt
+import os
+import subprocess
 import time
 
 
-def driver(bannr, tools):
-
-    d = Dialog(dialog="dialog")
-    button_names = {d.OK: "OK", d.CANCEL: "Cancel", d.HELP: "Help", d.EXTRA: "Extra"}
-
+def driver(banner, tools):
+    fzf2 = FzfPrompt()
     cache = apt.Cache()
     while True:
+        os.system("clear")
         p = ["apt", "install"]
-        tool = tools + ["all"]
-        choice = []
-        length = len(tool)
-        for k in range(1, length):
-            choice.append((str(k), tool[k]))
 
-        code, tag = d.menu(bannr, choices=choice)
-        if code == d.CANCEL:
+        message = f'--multi --layout=reverse --header="{banner}"'
+        packages = fzf2.prompt(tools, message)
+
+        if not packages:
             return
-        m = int(tag)
-        if m < length - 1:
-            if not tool[m] in cache:
-                d.msgbox("Add appropriate repositories, update and then try again")
-                return
-            else:
-                if cache[tool[m]].is_installed:
-                    d.msgbox("The selected package is already installed")
-                    return
-            p += tool[m : m + 1]
-            os.system("clear")
-            s.call(p)
-        elif m == length - 1:
-            os.system("clear")
-            for j in range(1, length):
-                s.call(p + [tool[j]])
         else:
-            pass
-    return
+            for k in range(len(packages)):
+                if packages[k] not in cache:
+                    print(
+                        "some of the selected packages are not found in your repositories. Please add those repositories first, update the system and try again."
+                    )
+                    time.sleep(3)
+                    continue
+            p += packages
+            subprocess.call(p)
+            os.system("clear")
+            continue

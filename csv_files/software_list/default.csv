@@ -1,5 +1,5 @@
 additional repositories
-exploitation,armitage,beef-xss,metasploit-framework,peass,set,yersinia
+exploitation,armitge,beef-xss,metasploit-framework,peass,set,yersinia
 information gathering,nmap,sslstrip,squashfs-tools,wireshark,zenmap
 network analysis,anonsurf,arp-scan,bettercap,ettercap-text-only,macchanger,netcat-openbsd,openvpn,proxychains,snort,sqlmap,tcpdump,theharvester,traceroute
 password crack,crunch,findmyhash,hashcat,hcxdumptool,hcxtools,hydra,john,openssl,wordlists,seclists

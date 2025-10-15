@@ -1,44 +1,58 @@
-import subprocess as s
-from dialog import Dialog
+from pyfzf.pyfzf import FzfPrompt
+import apt
 import os
 import csv
-import apt
+import subprocess
+import time
 
 
 def driver():
-    d = Dialog(dialog="dialog")
+    fzf3 = FzfPrompt()
     cache = apt.Cache()
     if cache["git"].is_installed == False:
-        d.msgbox("You don't have git installed. Make sure you have installed it first")
-        os.system("clear")
+        print("You don't have git installed. Make sure you have installed it first.")
         quit()
 
-    gitRepo = []
+    gitRepo, gitLabel = [], []
     with open("./csv_files/git.csv", "r") as file:
         csvFile = csv.reader(file)
         for row in csvFile:
             gitRepo.append(row)
     file.close()
 
-    button_names = {d.OK: "OK", d.CANCEL: "Cancel", d.HELP: "Help", d.EXTRA: "Extra"}
-
     gitFolder = "git_files"
     if not os.path.isdir(gitFolder):
         os.makedirs(gitFolder)
     os.chdir(gitFolder)
-    p = ["git", "clone"]
 
-    choice2 = []
-    for z in range(len(gitRepo)):
-        choice2.append((str(z + 1), gitRepo[z][0]))
-    code, tag = d.menu("Select your git package", choices=choice2)
+    for k in gitRepo:
+        gitLabel.append(k[0])
+    gitFolderName = [
+        url[1].rstrip("/").split("/")[-1].split(":")[-1] for url in gitRepo
+    ]
 
-    if code == d.CANCEL:
-        return
+    while True:
+        p = ["git", "clone"]
+        gitChoice = fzf3.prompt(
+            gitLabel, "--layout=reverse --header='select your git repository'"
+        )
 
-    m = int(tag)
-    p += [gitRepo[m - 1][1]]
-    os.system("clear")
-    s.call(p)
-    os.chdir("..")
-    return
+        if not gitChoice:
+            return
+        else:
+            gitChoiceNum = gitLabel.index(gitChoice[0])
+            if os.path.isdir(gitFolderName[gitChoiceNum]):
+                print("You already have the git package installed")
+                time.sleep(3)
+
+            else:
+                p += [gitRepo[gitChoiceNum][1]]
+                os.system("clear")
+                try:
+                    subprocess.call(p)
+                except:
+                    os.system("clear")
+                    print("Something wrong happened. Try again.")
+                    time.sleep(3)
+            os.system("clear")
+            continue
