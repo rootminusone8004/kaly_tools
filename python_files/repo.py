@@ -31,9 +31,9 @@ def addRepo(repoRow):
     command = (
         'echo "# '
         + repoRow[0]
-        + " repo added by kaly_tools\ndeb [signed-by=/etc/apt/trusted.gpg.d/"
+        + " repo added by kaly_tools\ndeb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/"
         + repoRow[0]
-        + ".gpg arch=amd64] "
+        + ".gpg] "
         + repoRow[2]
         + '" | tee /etc/apt/sources.list.d/'
         + repoRow[0]

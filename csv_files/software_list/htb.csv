@@ -1,0 +1,7 @@
+additional repositories
+exploitation,redis-cli
+information gathering,nmap
+network analysis,openvpn,smbclient,freerdp2-x11
+password crack,wordlists,seclists
+web applications,ftp,gobuster
+extra packages,mongodb-mongosh
