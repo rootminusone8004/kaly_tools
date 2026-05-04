@@ -1,7 +1,7 @@
 additional repositories
-exploitation,redis-cli
+exploitation,redis-cli,webshells,impacket-scripts
 information gathering,nmap
 network analysis,openvpn,smbclient,freerdp2-x11
-password crack,wordlists,seclists
+password crack,wordlists,seclists,dirbuster,john
 web applications,ftp,gobuster
 extra packages,mongodb-mongosh
