@@ -1,7 +1,8 @@
 additional repositories
 exploitation,redis-cli,webshells,impacket-scripts
-information gathering,nmap
+information gathering,nmap,grc,masscan
 network analysis,openvpn,smbclient,freerdp2-x11
-password crack,wordlists,seclists,dirbuster,john
+password crack,wordlists,seclists,dirbuster,john,hashid,hashcat,whois,hydra
+vulnerability analysis,sqlmap,exploitdb,tftp-hpa
 web applications,ftp,gobuster
-extra packages,mongodb-mongosh
+extra packages,mongodb-mongosh,openjdk-21-jdk-headless,maven
